@@ -42,7 +42,7 @@ Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), 
 ## Try it out
 - Code: https://github.com/Kai2008114/draft-room-fearless-scouting (MIT)
 - Run: see README. The app reads a local clone of the GRID starter repo; no GRID data is included in this repository.
-- Demo video: **[YOU: YouTube URL, public]** (`video/draft-room-demo.mp4`, 92 s, with `video/draft-room-demo.srt`)
+- Demo video: **[YOU: YouTube URL, public]** (`video/draft-room-demo.mp4`, 88 s, with `video/draft-room-demo.srt`)
 
 ## Disclosure
 - Build window / pre-existing code and data: built during the submission period; no pre-existing project. Data: the official GRID starter repository, used locally under its hackathon license and not redistributed.
