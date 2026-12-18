@@ -72,7 +72,16 @@ async function loadMacro() {
       <div class="ev">Win-rates are correlations: leading teams take more objectives. Drake lead / Baron / Atakhan are shown for context but excluded from the playbook.</div>
     </div>
     <div class="card"><h3>Tempo ladder &middot; median time they take each objective</h3>
-      <div>${tl.filter(x => x.group !== "kill" || true).map(x => `<div style="display:flex;align-items:center;gap:10px;margin:5px 0"><span style="width:150px;font-size:12.5px">${x.label}</span><div style="position:relative;flex:1;height:2px;background:var(--line)"><i style="position:absolute;left:${x.median_t / maxT * 100}%;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--c9);transform:translateX(-50%)"></i></div><b class="lift" style="width:48px;text-align:right">${x.median_txt}</b></div>`).join("")}<div class="ev" style="margin-left:160px">axis: 0 to ${mmss(maxT)}</div></div>`;
+      <div>${tl.filter(x => x.group !== "kill" || true).map(x => `<div style="display:flex;align-items:center;gap:10px;margin:5px 0"><span style="width:150px;font-size:12.5px">${x.label}</span><div style="position:relative;flex:1;height:2px;background:var(--line)"><i style="position:absolute;left:${x.median_t / maxT * 100}%;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--c9);transform:translateX(-50%)"></i></div><b class="lift" style="width:48px;text-align:right">${x.median_txt}</b></div>`).join("")}<div class="ev" style="margin-left:160px">axis: 0 to ${mmss(maxT)}</div></div></div></div>
+  <div class="col">
+    <div class="card"><h3>Where the fights happen (kills, by killer position)</h3>
+      <div class="seg" style="margin-bottom:8px">
+        ${["early", "mid", "late"].map(p => `<button data-ph="${p}" class="${FM.phase === p ? "on" : ""}">${{early: "0-14 min", mid: "14-25", late: "25+"}[p]}</button>`).join("")}
+        <span style="width:14px;display:inline-block"></span>
+        ${["got", "lost"].map(p => `<button data-md="${p}" class="${FM.mode === p ? "on" : ""}">${{got: "Their kills", lost: "Kills against them"}[p]}</button>`).join("")}
+      </div>
+      <canvas id="fmap" width="520" height="520"></canvas><div class="ev" id="fmapNote"></div>
+    </div></div></div>`;
   $("#mBodyMacro").querySelectorAll("[data-ph]").forEach(b => b.onclick = () => { FM.phase = b.dataset.ph; loadMacro(); });
   $("#mBodyMacro").querySelectorAll("[data-md]").forEach(b => b.onclick = () => { FM.mode = b.dataset.md; loadMacro(); });
   drawFight(await api(`/api/fightmap?team=${encodeURIComponent(t)}&phase=${FM.phase}`));

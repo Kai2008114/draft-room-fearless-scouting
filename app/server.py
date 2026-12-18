@@ -20,6 +20,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlparse(self.path); d = analysis.get()
         q = dict(urllib.parse.parse_qsl(u.query))
+        if u.path == "/favicon.ico":
+            self.send_response(204); self.end_headers(); return
         if u.path == "/api/teams": return self._json(d.team_list())
         if u.path == "/api/champs": return self._json(d.champs)
         if u.path == "/api/model": return self._json({"eval": d.eval, "games": len(d.games), "champs": len(d.champs), "order": analysis.ORDER, "kind": analysis.KIND})

@@ -36,7 +36,10 @@ The feed has no jungle-camp events, so "jungle pathing" = scuttle side/timing an
 Every multi-game series in the data is hard-Fearless (0 repeated picks).
 
 ## JetBrains tools
-_To be completed by the author after the build session: which JetBrains IDE / Air / Junie was used for what._
+_To be completed by the author: which JetBrains IDE / Air / Junie was used for what (see AI_SHOWCASE.md). Commit the `.idea`, `.junie` or `.air` folder as evidence._
+
+## Demo video
+`video/` holds the 92 s demo (`draft-room-demo.mp4` + `.srt`), built with the recorder scripts; it is git-ignored because of file size - upload it to YouTube.
 
 ## License
 MIT (code). GRID data: see the data repository's license.
