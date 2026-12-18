@@ -13,3 +13,4 @@ video/
 *.mp4
 *.mp3
 frames/
+.venv/

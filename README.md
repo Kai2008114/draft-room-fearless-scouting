@@ -36,7 +36,7 @@ The feed has no jungle-camp events, so "jungle pathing" = scuttle side/timing an
 Every multi-game series in the data is hard-Fearless (0 repeated picks).
 
 ## JetBrains tools
-_To be completed by the author: which JetBrains IDE / Air / Junie was used for what (see AI_SHOWCASE.md). Commit the `.idea`, `.junie` or `.air` folder as evidence._
+PyCharm 2026.3.2 was used to open the project, create the `.venv` interpreter and run `app/server.py` (`docs/pycharm-run.jpg`; `.idea/` is committed as evidence). See AI_SHOWCASE.md for the full account, including what was and was not done in JetBrains tools.
 
 ## Demo video
 `video/` holds the 92 s demo (`draft-room-demo.mp4` + `.srt`), built with the recorder scripts; it is git-ignored because of file size - upload it to YouTube.
