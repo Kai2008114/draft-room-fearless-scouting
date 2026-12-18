@@ -40,7 +40,7 @@ Limits today: no jungle camp routes, no roles, win model draft signal is weak, n
 Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), **[YOU: JetBrains tool(s) actually used - see AI_SHOWCASE.md]**
 
 ## Try it out
-- Code: **[YOU: public repo URL]** (MIT)
+- Code: https://github.com/Kai2008114/draft-room-fearless-scouting (MIT)
 - Run: see README. The app reads a local clone of the GRID starter repo; no GRID data is included in this repository.
 - Demo video: **[YOU: YouTube URL, public]** (`video/draft-room-demo.mp4`, 92 s, with `video/draft-room-demo.srt`)
 
