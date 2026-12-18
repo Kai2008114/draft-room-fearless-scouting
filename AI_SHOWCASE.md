@@ -3,7 +3,7 @@
 > DRAFT - the bonus prize judges "how clearly and completely [the entry] shows the team's use of JetBrains IDEs, Junie or Air". Sections marked **[YOU]** must be written from real use; do not submit this file for the bonus until they are.
 
 ## What was built, and how fast
-Draft Room (scout, macro layer, Fearless draft board) was built in two working sessions with an AI coding assistant (Claude Code), going from a blank folder to a running app over 1,535 pro games.
+Draft Room (scout, macro layer, Fearless draft board) was built in one extended working session with an AI coding assistant (Claude Code), going from a blank folder to a running app over 1,535 pro games.
 
 ## Where the AI helped (this part is real)
 1. **Reading an unfamiliar feed.** The assistant sampled one GRID LoL feed, listed event types and found that pick/ban events carry the draft order but not a game number; it chunked events 20 per game and verified every game against the roster table (667 of 728 series passed; the rest were dropped, not guessed).
