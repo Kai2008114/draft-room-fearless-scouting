@@ -37,7 +37,7 @@ Player-role tracking, ward and vision events, patch-aware champion strength, a r
 Limits today: no jungle camp routes, no roles, win model draft signal is weak, no validation with coaches.
 
 ## Built with
-Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), **[YOU: JetBrains tool(s) actually used - see AI_SHOWCASE.md]**
+Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), PyCharm (project, `.venv` interpreter and run configuration), Claude Code **[YOU: add Junie/Air/other JetBrains tools only if you actually used them]**
 
 ## Try it out
 - Code: https://github.com/Kai2008114/draft-room-fearless-scouting (MIT)
@@ -46,7 +46,7 @@ Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), 
 
 ## Disclosure
 - Build window / pre-existing code and data: built during the submission period; no pre-existing project. Data: the official GRID starter repository, used locally under its hackathon license and not redistributed.
-- AI coding assistant: Claude Code (Anthropic) wrote most of the code under human direction. **[YOU: add the JetBrains tools you used and what each did]**
+- AI coding assistant: Claude Code (Anthropic) wrote most of the code under human direction. JetBrains: PyCharm 2026.3.2 opened the project, hosted the `.venv` interpreter and ran `app/server.py` (`docs/pycharm-run.jpg`; `.idea/` committed). **[YOU: add what you did yourself in PyCharm/Junie/Air, e.g. debugger, inspections, test runs; do not claim more than was done]**
 - Runtime model: none (no LLM at runtime; a small logistic regression trained locally).
 - Third-party libraries: none (Python standard library; `zstandard` only on Python < 3.14).
 - Demo video: screen capture of the app running locally; synthetic voice (Microsoft Edge TTS via `edge-tts`); background pad synthesised by our own script. No third-party music, no game art.
@@ -54,3 +54,7 @@ Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), 
 
 ## Bonus (Best AI-Powered Workflow Story)
 Use `AI_SHOWCASE.md` in the repo root; paste its raw URL. Only submit it if it describes JetBrains tools you really used.
+
+
+## Gallery images (upload in this order)
+`docs/01-scout.png`, `docs/02-macro.png`, `docs/03-macro-objectives.png`, `docs/04-draft.png`, `docs/06-fearless-lock.png`, `docs/05-method.png`

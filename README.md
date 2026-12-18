@@ -6,6 +6,18 @@ A coach opens it, picks an opponent, and gets (1) a scouting page whose every nu
 (2) a **Fearless Draft room**: a 20-step pick/ban board that tracks the shrinking champion pool across a series,
 shows a live win-chance bar, and ranks bans/picks with the evidence behind each suggestion.
 
+## Screenshots
+
+| Scout | Macro |
+|---|---|
+| ![Scout](docs/01-scout.png) | ![Macro](docs/02-macro.png) |
+| **Objective priority** | **Fearless Draft (mid-draft)** |
+| ![Objectives](docs/03-macro-objectives.png) | ![Draft](docs/04-draft.png) |
+| **Game 2: locked pool** | **Method & limits** |
+| ![Fearless lock](docs/06-fearless-lock.png) | ![Method](docs/05-method.png) |
+
+Screenshots show aggregate statistics computed locally from the GRID hackathon data; no raw data is included in this repository.
+
 ## Run (no dependencies, Python 3.14; on 3.13 or older `pip install zstandard`)
 
 ```
