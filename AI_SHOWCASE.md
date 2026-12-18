@@ -13,7 +13,9 @@ Draft Room (scout, macro layer, Fearless draft board) was built in one extended 
 
 ## JetBrains tools (what really happened)
 - **PyCharm 2026.3.2** (installed with winget): opened the project, created a Python 3.14 `.venv` interpreter through *Settings > Python > Interpreters*, and ran `app/server.py` from the Run button; the Run window printed `Draft Room ready: http://127.0.0.1:8765` (`docs/pycharm-run.jpg`, `.idea/` committed).
-- The code itself was written with Claude Code, not with Junie or Air; PyCharm's IDE was driven by an agent through screen clicks (typing into the IDE was not permitted), so no code was edited inside PyCharm in this session.
+- **Debugger session (PyCharm 2026.3.2, 2026-12-18):** set a line breakpoint at `app/server.py:29` (the `/api/profile` handler), started `server.py` with *Debug*, called `/api/profile?team=Cloud9`, and the debugger paused there with `q = {'team': 'Cloud9'}` visible in Variables (`docs/pycharm-debug-breakpoint.jpg`). *Step Over* then showed `t = '47351'`, the resolved team id (`docs/pycharm-debug-stepover.jpg`). Execution was resumed and the session stopped.
+- **Test run in PyCharm:** ran `tests/test_smoke.py` with the Run button; output `ok 1535 games; {'logloss': 0.6534, 'acc': 0.6482, 'n': 307}`, exit code 0 (`docs/pycharm-test-run.jpg`).
+- The code itself was written with Claude Code, not with Junie or Air; the PyCharm steps above were performed by an AI agent driving the IDE through screen clicks (typing into the IDE was not permitted), under the owner's instruction. No code was edited inside PyCharm.
 - **[YOU]** If you then use PyCharm, Junie or Air yourself to change code, add 2-3 concrete moments here and recommit; the bonus prize is judged on exactly this.
 
 ## Honest limits

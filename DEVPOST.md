@@ -46,7 +46,7 @@ Python 3.14, SQLite, vanilla JavaScript, GRID esports data (hackathon starter), 
 
 ## Disclosure
 - Build window / pre-existing code and data: built during the submission period; no pre-existing project. Data: the official GRID starter repository, used locally under its hackathon license and not redistributed.
-- AI coding assistant: Claude Code (Anthropic) wrote most of the code under human direction. JetBrains: PyCharm 2026.3.2 opened the project, hosted the `.venv` interpreter and ran `app/server.py` (`docs/pycharm-run.jpg`; `.idea/` committed). **[YOU: add what you did yourself in PyCharm/Junie/Air, e.g. debugger, inspections, test runs; do not claim more than was done]**
+- AI coding assistant: Claude Code (Anthropic) wrote most of the code under human direction. JetBrains: PyCharm 2026.3.2 hosted the project and `.venv` interpreter, ran `app/server.py`, ran `tests/test_smoke.py`, and was used for a debugger session (breakpoint at `server.py:29`, Variables, Step Over) - screenshots in `docs/pycharm-*.jpg`; `.idea/` committed. These steps were driven by an AI agent through screen clicks. **[YOU: add what you did yourself in PyCharm/Junie/Air, e.g. debugger, inspections, test runs; do not claim more than was done]**
 - Runtime model: none (no LLM at runtime; a small logistic regression trained locally).
 - Third-party libraries: none (Python standard library; `zstandard` only on Python < 3.14).
 - Demo video: screen capture of the app running locally; synthetic voice (Microsoft Edge TTS via `edge-tts`); background pad synthesised by our own script. No third-party music, no game art.
