@@ -2,6 +2,13 @@ const $ = s => document.querySelector(s);
 const api = (p, body) => fetch(p, body ? {method: "POST", body: JSON.stringify(body)} : {}).then(r => r.json());
 const pct = (a, b) => b ? Math.round(a * 100 / b) + "%" : "-";
 let TEAMS = [], CHAMPS = [], MODEL = null;
+/* Original initials badge (no Riot art): two letters on a colour derived from the name. */
+const bd = n => {
+  const w = String(n).replace(/[^A-Za-z ]+/g, " ").trim().split(/\s+/).filter(Boolean);
+  const t = (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase();
+  let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `<i class="bd" style="--h:${h}">${t}</i>`;
+};
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
@@ -27,17 +34,17 @@ async function loadScout() {
     </div>
     <div class="card"><h3>Most-played champions &middot; by Fearless game number</h3>
       <table><tr><th>Champion</th><th>Pick rate</th><th></th><th class="n">Won/n</th><th class="n">G1</th><th class="n">G2</th><th class="n">G3+</th></tr>
-      ${p.picks.map(x => `<tr><td>${x.champ}</td><td class="n">${Math.round(x.pick_rate * 100)}%</td><td>${bar(x.pick_rate, maxp)}</td>
+      ${p.picks.map(x => `<tr><td>${bd(x.champ)}${x.champ}</td><td class="n">${Math.round(x.pick_rate * 100)}%</td><td>${bar(x.pick_rate, maxp)}</td>
         <td class="n">${x.wins}/${x.n}</td><td class="n">${x.g1}</td><td class="n">${x.g2}</td><td class="n">${x.g3p}</td></tr>`).join("")}</table>
       <div class="ev">G1/G2/G3+ = games where the pick appeared. Games per slot: G1 ${p.by_game[1] || 0}, G2 ${p.by_game[2] || 0}, G3+ ${p.by_game[3] || 0}.</div>
     </div></div>
   <div class="col">
     <div class="card"><h3>Player signatures</h3>
       ${p.players.map(pl => `<div style="margin-bottom:8px"><b>${pl.player}</b> <span class="ev">${pl.games} games</span><br>
-        ${pl.top.map(t => `<span class="chip">${t.champ} ${t.w}/${t.n}</span>`).join("")}</div>`).join("")}</div>
-    <div class="card"><h3>They ban</h3>${p.bans_by.map(b => `<span class="chip">${b.champ} ${b.n}</span>`).join("")}
+        ${pl.top.map(t => `<span class="chip">${bd(t.champ)}${t.champ} ${t.w}/${t.n}</span>`).join("")}</div>`).join("")}</div>
+    <div class="card"><h3>They ban</h3>${p.bans_by.map(b => `<span class="chip">${bd(b.champ)}${b.champ} ${b.n}</span>`).join("")}
       <div class="ev">chips show times banned across ${p.games} games</div></div>
-    <div class="card"><h3>Banned against them</h3>${p.bans_against.map(b => `<span class="chip">${b.champ} ${b.n}</span>`).join("")}</div>
+    <div class="card"><h3>Banned against them</h3>${p.bans_against.map(b => `<span class="chip">${bd(b.champ)}${b.champ} ${b.n}</span>`).join("")}</div>
   </div></div>`;
 }
 
@@ -126,14 +133,14 @@ async function render() {
   const slots = [];
   for (let i = 0; i < 20; i++) {
     const a = g.actions[i], w = whoAt(i), k = KIND()[i];
-    slots.push(`<div class="slot ${w} ${k} ${a ? "filled" : ""} ${i === turn && !g.done ? "cur" : ""}">${a ? `<div>${a.champ}<small>${w === "us" ? "us" : "opp"} ${k}</small></div>` : `<small>${i + 1}. ${w === "us" ? "us" : "opp"} ${k}</small>`}</div>`);
+    slots.push(`<div class="slot ${w} ${k} ${a ? "filled" : ""} ${i === turn && !g.done ? "cur" : ""}">${a ? `<div>${bd(a.champ)}<span>${a.champ}</span><small>${w === "us" ? "us" : "opp"} ${k}</small></div>` : `<small>${i + 1}. ${w === "us" ? "us" : "opp"} ${k}</small>`}</div>`);
   }
   $("#slots").innerHTML = slots.join("");
   $("#turnLbl").textContent = g.done ? "locked into the Fearless pool" : turn >= 20 ? "draft complete" : `turn ${turn + 1}/20 - ${whoAt(turn) === "us" ? "OUR" : "OPPONENT"} ${KIND()[turn]}`;
   $("#finish").hidden = !(turn >= 20 && !g.done);
   const lk = new Set(locked()), taken = new Set(g.actions.map(a => a.champ)), q = $("#filter").value.toLowerCase();
   $("#pool").innerHTML = CHAMPS.filter(c => c.toLowerCase().includes(q)).map(c =>
-    `<button data-c="${c}" class="${lk.has(c) ? "lock" : ""}" ${lk.has(c) || taken.has(c) || turn >= 20 || g.done ? "disabled" : ""}>${c}</button>`).join("");
+    `<button data-c="${c}" class="${lk.has(c) ? "lock" : ""}" ${lk.has(c) || taken.has(c) || turn >= 20 || g.done ? "disabled" : ""}>${bd(c)}${c}</button>`).join("");
   document.querySelectorAll("#pool button").forEach(b => b.onclick = () => apply(b.dataset.c));
   const lkG = S.games.slice(0, S.cur).map((x, i) => `<div><b>Game ${i + 1}</b> us: ${picked("us", x).join(", ")}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opp: ${picked("opp", x).join(", ")}</div>`);
   $("#locked").innerHTML = lkG.length ? lkG.join("") : "Nothing locked yet - Game 1.";
@@ -169,7 +176,7 @@ async function suggest() {
     picks_us: mine ? st.picks_us : st.picks_opp, picks_opp: mine ? st.picks_opp : st.picks_us, turn};
   const r = await api("/api/recommend", body);
   $("#sugTitle").textContent = mine ? `Our ${r.kind}: recommended` : `Expect from opponent (${r.kind})`;
-  $("#sugs").innerHTML = r.suggestions.map(s => `<div class="sug" data-c="${s.champ}"><span class="d ${s.delta_pp >= 0 ? "pos" : "neg"}">${s.delta_pp >= 0 ? "+" : ""}${s.delta_pp}pp</span><b>${s.champ}</b>
+  $("#sugs").innerHTML = r.suggestions.map(s => `<div class="sug" data-c="${s.champ}"><span class="d ${s.delta_pp >= 0 ? "pos" : "neg"}">${s.delta_pp >= 0 ? "+" : ""}${s.delta_pp}pp</span><b>${bd(s.champ)}${s.champ}</b>
     ${s.why.map(w => `<div class="ev">${w}</div>`).join("")}</div>`).join("") + `<div class="ev">${r.available} champions still available. pp = modelled shift in our win chance.</div>`;
   if (mine) document.querySelectorAll(".sug").forEach(e => e.onclick = () => apply(e.dataset.c));
 }
