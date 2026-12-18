@@ -51,7 +51,7 @@ Every multi-game series in the data is hard-Fearless (0 repeated picks).
 PyCharm 2026.3.2 was used to open the project, create the `.venv` interpreter, run `app/server.py` and `tests/test_smoke.py`, and debug the `/api/profile` handler with a breakpoint (`docs/pycharm-run.jpg`, `docs/pycharm-test-run.jpg`, `docs/pycharm-debug-*.jpg`; `.idea/` is committed as evidence). See AI_SHOWCASE.md for the full account, including what was and was not done in JetBrains tools.
 
 ## Demo video
-`video/` holds the 92 s demo (`draft-room-demo.mp4` + `.srt`), built with the recorder scripts; it is git-ignored because of file size - upload it to YouTube.
+`video/` holds the 88 s demo (`draft-room-demo.mp4` + `.srt`), built with the recorder scripts; it is git-ignored because of file size - upload it to YouTube.
 
 ## License
 MIT (code). GRID data: see the data repository's license.
